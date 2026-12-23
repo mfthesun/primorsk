@@ -6,7 +6,7 @@
 Команда: Яковлев Денис, Ренгач Владислав, Комарова Арина, Непомнящая Мария, Яцуба Александра,
 Саркисова Наталия, Цыганов Виктор.
 
-**[Открыть цифровой мастер-план](https://mfthesun.github.io/primorsk/)** · [описание, показатели и выводы](docs/digital-master-plan.md)
+**[Открыть цифровой мастер-план](https://mfthesun.github.io/primorsk/)** · [описание, показатели и выводы](docs/digital-master-plan.md) · [итоговая презентация](presentations/2026-12-24_final_defense.pdf)
 
 **Презентация «Цифровой мастер-план» (защита 24.12.2026), Figma Slides:**
 https://www.figma.com/slides/KSYAlweFOrSx2AfOUjUJlO — структура и подписи к слайдам — `docs/slides-0311.md`.
