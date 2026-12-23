@@ -14,3 +14,7 @@ data/processed/analysis/graph_*.geojson
 data/results/*.pkl
 .claude/chat-exports/
 .mimosa/
+.pytest_cache/
+.agent/
+.superpowers/
+.impeccable/

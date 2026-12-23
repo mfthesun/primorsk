@@ -12,7 +12,11 @@ climate.py (ERA5), а также базовые показатели по сло
 """
 from __future__ import annotations
 
+import base64
+import csv
+import gzip
 import json
+import re
 from pathlib import Path
 
 import geopandas as gpd
@@ -57,7 +61,7 @@ def base(tag: str) -> dict:
     sb = layer("building", ph)
     liv = b[b.is_living]
     pop = int(b.population.sum()) + (int(sb.population.sum()) if sb is not None else 0)
-    total_housing = float(liv.build_floor_area.sum()) + (float(sb[sb.is_living].build_floor_area.sum()) if sb is not None else 0)
+    total_housing = float(liv.living_area.sum()) + (float(sb[sb.is_living].living_area.sum()) if sb is not None else 0)
     km = lambda n: float(layer(n, ph).length.sum() / 1000) if layer(n, ph) is not None else 0.0  # noqa: E731
     cnt = lambda n: int(len(layer(n, ph))) if layer(n, ph) is not None else 0  # noqa: E731
     piers = layer("pier", ph)
@@ -129,7 +133,7 @@ def rows() -> list[dict]:
     add(g, "Постоянное население", "чел.", lambda t: B[t]["population"], "слои + перепись", "Национальная цель «Сохранение населения, поддержка семьи»")
     add(g, "Сезонное население (дачи, оценка 2,5 чел./дом)", "чел.", lambda t: B[t]["seasonal_population"],
         "process.py (сезонный фонд)", "контекст нагрузки на сервисы летом")
-    add(g, "Общая площадь жилья на человека", "м²/чел.", lambda t: B[t]["housing_total_m2_per_capita"], "слои building",
+    add(g, "Жилая площадь на человека", "м²/чел.", lambda t: B[t]["housing_total_m2_per_capita"], "слои building",
         "Указ № 309 (4б): ≥ 33 м²/чел. к 2030", fmt="{:.1f}")
     add(g, "Новое строительство (здания сценария)", "тыс. м²", lambda t: B[t]["new_floor_area_m2"] / 1000, "сценарий",
         "Концепция: +240 тыс. м² фонда", fmt="{:.1f}")
@@ -304,6 +308,29 @@ def fmt(v, f):
     return f.format(v).replace(",", " ").replace(".", ",")
 
 
+def sync_master_plan_metrics(csv_path: Path = REP / "metrics_scenarios.csv",
+                             html_path: Path = REP / "master_plan_new.html") -> bool:
+    if not html_path.exists():
+        return False
+    with csv_path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    for row in rows:
+        for tag in TAGS:
+            row[tag] = float(row[tag]) if row.get(tag) else None
+    html = html_path.read_text(encoding="utf-8")
+    match = re.search(r'(<script id="payload" type="application/octet-stream">)(.*?)(</script>)', html, re.S)
+    if not match:
+        raise ValueError(f"В {html_path} нет блока payload")
+    payload = json.loads(gzip.decompress(base64.b64decode(match.group(2).strip())))
+    payload["metrics"] = rows
+    packed = base64.b64encode(gzip.compress(json.dumps(payload, ensure_ascii=False).encode(), mtime=0)).decode()
+    updated = html[:match.start(2)] + "\n" + packed + "\n" + html[match.end(2):]
+    if updated == html:
+        return False
+    html_path.write_text(updated, encoding="utf-8")
+    return True
+
+
 def main() -> None:
     R = rows()
     df = pd.DataFrame(R)
@@ -331,6 +358,7 @@ def main() -> None:
     lines += [f"| {a} | {b} | {c} |" for a, b, c in NOT_COUNTED]
     lines.append("")
     (REP / "metrics_scenarios.md").write_text("\n".join(lines), encoding="utf-8")
+    sync_master_plan_metrics()
     print("\n".join(lines))
     chart(df)
 

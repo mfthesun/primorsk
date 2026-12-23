@@ -47,7 +47,7 @@ bash scripts/setup.sh link                 # облачная среда: есл
 .venv/bin/python scripts/process.py && .venv/bin/python scripts/validate.py
 .venv-blocksnet/bin/python scripts/analysis.py            # BlocksNet: today / s1 / s2
 .venv-objectnat/bin/python scripts/objectnat_analysis.py  # ObjectNat: изохроны, обеспеченность по зданиям, шум, видимость
-.venv-blocksnet/bin/python scripts/urbanomy_analysis.py   # Urbanomy: инвестиции, SER
+.venv-urbanomy/bin/python scripts/urbanomy_analysis.py    # Urbanomy: инвестиции, SER (текущее локальное окружение)
 .venv/bin/python scripts/climate.py && .venv/bin/python scripts/metrics.py   # климат; сводная таблица
 .venv/bin/python scripts/maps.py && .venv/bin/python scripts/webmap.py       # карты PNG; HTML «Цифровой мастер-план»
 ```
@@ -79,8 +79,9 @@ ObjectNat 2.1 требует iduedu ≥ 2.2 — `.venv-objectnat`; `UrbanGraph.f
    нет возрастной структуры (дети 1–6 лет) и очереди в детсады — норматив 61/1000 даёт спрос в 2,5 раза выше
    оценки по рождаемости. Приморское ГП — зона Б по РНГП ЛО (прил. 3).
 3. Нормативы детсадов и школ — МНГП ЛО для зоны Б (`MNGP` в analysis.py, objectnat_analysis.py): город 61 / 91,
-   посёлки 40 / 61 мест на 1000. Детсад на 160 мест в сц. 2 (здание id 29) снижает дефицит 262 → 107, в городе
-   не обеспечено 153 → 31; остаток — посёлки (подвоз). Детей 1–6 лет ≈ 560 на 470 мест.
+   посёлки 40 / 61 мест на 1000. Детсад на 160 мест в сц. 2 (здание id 29) снижает спрос вне 15 минут
+   с подвозом 261 → 106, чистую нехватку вместимости 211 → 56; в городе без распределённого места 154 → 32.
+   Остаток — посёлки (подвоз). Детей 1–6 лет ≈ 560 на 470 мест.
 4. Таблица ТЭП по форме кураторов; таблицы мероприятий (очерёдность) и рисков.
 
 ## Jupyter-тетради предпроектного анализа (альтернативная методика, notebooks/)
