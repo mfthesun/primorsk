@@ -20,4 +20,8 @@ class LandMetricsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(metrics.land_value_rows(Path(d)/"missing.csv"),[])
 
+    def test_housing_per_capita_uses_living_area(self):
+        value=metrics.base("today")["housing_total_m2_per_capita"]
+        self.assertAlmostEqual(value,34.43247748737096,places=6)
+
 if __name__=="__main__":unittest.main()
