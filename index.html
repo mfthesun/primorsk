@@ -3,173 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Приморск: цифровой мастер-план</title>
-<meta name="description" content="Как расчёты изменили концепцию развития Приморска: шаттл, детский сад, колледж и марина.">
+<title>Приморск: план развития портового города</title>
+<meta name="description" content="Цифровой мастер-план Приморска до 2031 года: шаттл к порту, детский сад, кампус и марина. Решения, эффекты, стоимость и очередность.">
 <style>
 @font-face{font-family:Dela;src:url(assets/fonts/DelaGothicOne-Regular.ttf);font-display:swap}
 @font-face{font-family:Inter;src:url(assets/fonts/Inter-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(assets/fonts/Inter-SemiBold.ttf);font-weight:600;font-display:swap}
-:root{--ink:#593825;--text:#442d23;--soft:#7a6457;--red:#ce5e5c;--deep:#ad3f3d;--line:#e2dad4;--rose:#fbe2d9;--sand:#fbe9cd;--sky:#dce5ef}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--text);font:18px/1.55 Inter,"Segoe UI",Arial,sans-serif}
-a{color:var(--deep)}a:focus-visible{outline:3px solid #e98267;outline-offset:3px}
-img{display:block;max-width:100%;height:auto}
-.w{max-width:1160px;margin:0 auto;padding-left:28px;padding-right:28px}
-h1,h2,h3,.big{font-family:Dela,Inter,sans-serif;font-weight:400;color:var(--ink);line-height:1.18;margin:0;text-wrap:balance}
-h1{font-size:clamp(42px,8vw,88px);line-height:1}h2{font-size:clamp(27px,3.8vw,44px);margin-bottom:18px}h3{font-size:clamp(21px,2.3vw,27px)}
-p{margin:0 0 16px;max-width:62ch}
-.hero>img{width:100%;height:min(50vh,520px);object-fit:cover;object-position:center bottom}
-.hero .w{padding-top:30px;padding-bottom:64px}
-.lead{font-size:clamp(19px,2.1vw,24px);line-height:1.45;margin:18px 0 26px}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;background:var(--deep);border:2px solid var(--deep);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px}.btn:hover{background:#8d2f2d}
-.btn.alt{background:#fff;color:var(--deep)}.btn.alt:hover{background:var(--rose)}
-section{padding-top:60px;padding-bottom:60px}
-.two{display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:center}
-.pic{border-radius:10px;width:100%}
-figure{margin:0}figcaption{font-size:15px;line-height:1.4;color:var(--soft);margin-top:10px}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:24px 0 0;align-items:baseline}
-.facts dt{font:400 24px/1.2 Dela,Inter,sans-serif;color:var(--red);white-space:nowrap}.facts dd{margin:0}
-.start{background:#f9f4f0}
-.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 36px}
-.ideas div{padding:24px;border-radius:10px;display:grid;grid-template-columns:1fr 84px;gap:8px 12px;align-items:start}
-.ideas p{grid-column:1/-1;margin:0}.ideas img{height:84px;width:84px;object-fit:contain;mix-blend-mode:multiply}
-.links{display:flex;flex-wrap:wrap;gap:8px 32px}
-.find{display:grid;grid-template-columns:1fr 1fr;gap:28px 52px;padding:44px 0;border-top:1px solid var(--line);align-items:center}
-.find:first-of-type{margin-top:36px}
-.big{font-size:clamp(30px,4vw,46px);color:var(--red);margin:14px 0 16px;white-space:nowrap}.big small{font:400 17px/1.4 Inter,Arial,sans-serif;color:var(--text);display:block;white-space:normal}
-.steps{margin:0;display:grid;gap:12px}.steps dt{font-weight:600;font-size:15px;color:var(--soft)}.steps dd{margin:0}
-.steps .new{border-radius:8px;background:var(--rose);padding:14px 18px}.steps .new dt{color:var(--deep)}
-.wide{grid-template-columns:1fr 1fr}.wide figure{grid-column:1/-1}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pair span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
-.money{border-top:1px solid var(--line);padding-top:32px;max-width:none}
-.map{background:var(--sky)}
-footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:28px;padding-bottom:44px}footer p{max-width:85ch}
-@media(max-width:820px){body{font-size:17px}.w{padding-left:18px;padding-right:18px}.two,.ideas,.find,.wide{grid-template-columns:1fr}.two{gap:28px}.hero>img{height:auto}.hero .w{padding-bottom:40px}section{padding-top:44px;padding-bottom:44px}.find{padding:34px 0;gap:20px}.pair{grid-template-columns:1fr}.btn{flex:1 1 100%;text-align:center}.big{font-size:32px}}
+:root{--ink:#593825;--text:#442d23;--soft:#715d51;--red:#ad4745;--deep:#a43c3a;--line:#e2dad4;--rose:#fbe2d9;--sand:#fbe9cd;--sky:#dce5ef;--paper:#f9f4f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--text);font:17px/1.6 Inter,"Segoe UI",Arial,sans-serif}
+::selection{background:var(--rose);color:var(--ink)}a{color:var(--deep);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #d96450;outline-offset:4px}
+img{display:block;max-width:100%;height:auto}.skip{position:fixed;top:8px;left:8px;z-index:20;padding:10px 16px;background:var(--ink);color:#fff;transform:translateY(-150%)}.skip:focus{transform:translateY(0)}
+.w{width:min(1160px,calc(100% - 48px));margin-inline:auto}h1,h2,h3,.metric{font-family:Dela,Inter,sans-serif;font-weight:400;color:var(--ink);line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(48px,7.5vw,94px);line-height:.98;letter-spacing:-.03em}h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.02em}h3{font-size:clamp(22px,2.4vw,29px)}
+p{margin:0 0 16px;max-width:68ch}.lead{font-size:clamp(19px,2.1vw,24px);line-height:1.5}.section-head{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:end;margin-bottom:42px}.section-head p{margin:0}
+section{padding-top:80px;padding-bottom:80px;scroll-margin-top:80px}section+section:not(.plain){border-top:1px solid var(--line)}
+.site-nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}.nav-inner{min-height:70px;display:flex;align-items:center;gap:28px}.brand{font-family:Dela,Inter,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}.nav-links{display:flex;gap:24px;align-items:center;margin-left:auto}.nav-links a{color:var(--text);text-decoration:none;font-size:15px;white-space:nowrap}.nav-links a:hover{color:var(--deep);text-decoration:underline}.nav-cta{background:var(--deep);color:#fff!important;padding:8px 15px;border-radius:6px}.nav-cta:hover{background:#87302e;text-decoration:none!important}
+.hero{padding-block:56px 72px}.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}.hero-sub{font-family:Dela,Inter,sans-serif;font-size:clamp(24px,3vw,36px);line-height:1.25;color:var(--red);margin:18px 0 22px}.hero-copy .lead{margin-bottom:30px}.hero figure{margin:0}.hero img{width:100%;height:520px;object-fit:cover;object-position:54% center;border-radius:14px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.btn{display:inline-block;background:var(--deep);border:2px solid var(--deep);color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:7px}.btn:hover{background:#87302e}.btn.alt{background:#fff;color:var(--deep)}.btn.alt:hover{background:var(--rose);color:var(--deep)}
+.place{background:var(--paper)}.two{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}.pic{border-radius:14px;width:100%;background:var(--paper)}figure{margin:0}figcaption{font-size:14px;line-height:1.45;color:var(--soft);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 28px;margin:30px 0 0}.facts div{border-top:1px solid var(--line);padding-top:14px}.facts dt{font:400 27px/1.2 Dela,Inter,sans-serif;color:var(--red)}.facts dd{margin:6px 0 0;font-size:15px;line-height:1.45}
+.origin{margin-top:38px;padding-top:26px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:36px}.origin p{margin:0}.origin strong{color:var(--ink)}
+.solution{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center;padding-block:48px}.solution+.solution{border-top:1px solid var(--line)}.solution:nth-of-type(even) .solution-copy{order:2}.solution:nth-of-type(even) figure{order:1}.solution h3{margin-bottom:16px}.solution p{margin-bottom:14px}.metric{font-size:clamp(34px,4.5vw,52px);color:var(--red);margin:20px 0 10px}.metric small{display:block;font:400 16px/1.45 Inter,Arial,sans-serif;color:var(--text);margin-top:8px}.decision{background:var(--rose);border-radius:10px;padding:16px 18px;margin-top:20px}.decision strong{display:block;color:var(--ink);margin-bottom:4px}.decision p{margin:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair span{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.invest{background:var(--ink);color:#fff}.invest h2,.invest h3,.invest .total{color:#fff}.invest .section-head p{color:#eadfd8}.invest-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0;border-top:1px solid #846b5a;border-bottom:1px solid #846b5a}.invest-item{padding:28px 30px 30px 0}.invest-item+.invest-item{border-left:1px solid #846b5a;padding-left:30px}.total{font-family:Dela,Inter,sans-serif;font-size:clamp(32px,4vw,46px);margin:12px 0}.invest-item p{color:#eadfd8;margin:0}.invest-note{color:#eadfd8;margin-top:24px;max-width:80ch}.invest a{color:#ffd4c8}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:42px}.outcomes div{border-top:2px solid var(--red);padding-top:16px}.outcomes strong{display:block;font:400 28px/1.25 Dela,Inter,sans-serif;color:var(--ink);margin-bottom:8px}.outcomes p{margin:0;font-size:15px}
+.timeline{list-style:none;margin:0;padding:0;max-width:900px}.timeline li{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:24px 0;border-top:1px solid var(--line)}.timeline time{font:400 25px/1.3 Dela,Inter,sans-serif;color:var(--red)}.timeline h3{font-size:23px;margin-bottom:8px}.timeline p{margin:0}.conditions{margin-top:34px;background:var(--sand);border-radius:14px;padding:26px 30px}.conditions h3{font-size:23px;margin-bottom:10px}.conditions p{margin:0}
+.environment{display:grid;grid-template-columns:1fr 1fr;gap:50px}.environment h3{margin-bottom:12px}.environment .metric{font-size:40px}.environment figure{margin-top:24px}
+.map{background:var(--sky)}.map-steps{padding-left:22px;margin:20px 0 0}.map-steps li{margin-bottom:10px}.map a{color:var(--deep)}
+.faq{max-width:900px}.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;position:relative;font-weight:600;font-size:19px;color:var(--ink)}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:6px;top:18px;font:400 27px/1 Inter,Arial,sans-serif;color:var(--red)}.faq details[open] summary::after{content:"−"}.faq details p{padding:0 40px 22px 0;margin:0}
+.resources{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.resource{display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:1px solid var(--line);padding:20px 0}.resource a{font-weight:600}.resource span{color:var(--soft);font-size:14px;white-space:nowrap}.final-note{margin-top:32px;background:var(--paper);border-radius:12px;padding:22px 24px}.final-note p{margin:0}
+footer{border-top:1px solid var(--line);padding-block:34px 46px;color:var(--soft);font-size:14px}footer p{max-width:95ch}footer a{color:var(--deep)}
+@media(max-width:960px){.nav-inner{gap:18px}.nav-links{gap:16px;overflow-x:auto;scrollbar-width:thin;padding-block:8px}.nav-links a:last-child{display:none}.hero-grid,.two,.solution,.section-head{grid-template-columns:1fr;gap:30px}.hero img{height:440px}.solution:nth-of-type(even) .solution-copy,.solution:nth-of-type(even) figure{order:initial}.section-head{align-items:start;margin-bottom:30px}.environment{gap:30px}.invest-grid{grid-template-columns:1fr}.invest-item{padding:24px 0}.invest-item+.invest-item{border-left:0;border-top:1px solid #846b5a;padding-left:0}}
+@media(max-width:620px){.w{width:calc(100% - 32px)}section{padding-top:54px;padding-bottom:54px}.brand{font-size:14px}.nav-inner{min-height:62px;gap:16px}.nav-links{gap:16px}.nav-links a{font-size:13px}.nav-links a:nth-child(4){display:none}.hero{padding-block:36px 48px}.hero img{height:320px}.hero-sub{font-size:25px}.acts{flex-direction:column}.btn{text-align:center}.facts{grid-template-columns:1fr 1fr;gap:18px}.origin,.environment,.resources{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.solution{padding-block:36px}.outcomes{grid-template-columns:1fr}.timeline li{grid-template-columns:1fr;gap:8px}.conditions{padding:22px}.resource{display:block}.resource span{display:block;margin-top:4px}.invest-item{padding-block:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="hero">
-<img src="assets/site/hero.jpg" width="1600" height="775" alt="Кирха в Приморске и нерпы, персонажи проекта">
-<div class="w">
-<h1>Приморск</h1>
-<p class="lead">Портовый город на берегу Финского залива. Без машины до порта здесь добираются полтора часа, а в детских садах не хватает мест. Мы собрали цифровую модель поселения и проверили на ней, какие проекты действительно помогут.</p>
-<div class="acts"><a class="btn" href="reports/master_plan_new.html">Открыть цифровой мастер-план</a><a class="btn alt" href="#story">Что мы выяснили</a></div>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="site-nav">
+<div class="w nav-inner">
+<a class="brand" href="#top" aria-current="page">Приморск / мастер-план</a>
+<nav class="nav-links" aria-label="Разделы страницы">
+<a href="#place">Территория</a><a href="#solutions">Решения</a><a href="#roadmap">Реализация</a><a href="#faq">Вопросы</a><a class="nav-cta" href="reports/master_plan_new.html">Открыть карту</a>
+</nav>
 </div>
 </header>
-<main>
-<section class="w two" style="padding-top:0">
+<main id="content">
+<section class="hero plain" id="top">
+<div class="w hero-grid">
+<div class="hero-copy">
+<h1>Приморск</h1>
+<p class="hero-sub">План развития портового города до 2031 года</p>
+<p class="lead">Связываем жителей с работой, добавляем недостающие сервисы и открываем набережную для гостей. Каждое решение рассчитано на цифровой модели поселения.</p>
+<div class="acts"><a class="btn" href="#solutions">Посмотреть решения</a><a class="btn alt" href="reports/master_plan_new.html">Открыть интерактивную карту</a></div>
+</div>
+<figure><img src="assets/site/hero.jpg" width="1600" height="775" alt="Кирха в Приморске и нерпы, персонажи проекта" fetchpriority="high"><figcaption>Приморск, Выборгский район. Проект команды ИДУ ИТМО, 2026.</figcaption></figure>
+</div>
+</section>
+
+<section class="place" id="place">
+<div class="w">
+<div class="section-head"><h2>Город порта на берегу Финского залива</h2><p class="lead">Приморск соединяет работающий порт, исторический центр и выход к воде. Мастер-план развивает эти три опоры вместе.</p></div>
+<div class="two">
 <div>
-<h2>Что это за место</h2>
-<p>Сначала здесь был рыбацкий и торговый Бьёрке, потом финский город Койвисто, в советское время режимная зона. Сегодня Приморск живёт портом. А когда мы спросили жителей, чем город особенный, они чаще всего называли кирху, природу и залив.</p>
+<p>Сегодня порт и логистика дают 75 % занятости. При этом путь из города до порта без автомобиля занимает в среднем 90 минут, а мест в детских садах не хватает. Эти разрывы определяют программу проекта.</p>
+<p>История Бьёрке и Койвисто, кирха, природа и залив формируют узнаваемый образ города. В опросе 2025 года 23 жителя чаще всего просили развивать социальную инфраструктуру, набережную и дороги.</p>
 <dl class="facts">
-<dt>13 659</dt><dd>человек живут в поселении, около 6 400 из них в самом Приморске</dd>
-<dt>≈ 5 800</dt><dd>дачников приезжают летом</dd>
-<dt>75 %</dt><dd>занятости дают порт и логистика</dd>
-<dt>132 км</dt><dd>до Санкт-Петербурга</dd>
+<div><dt>13 659</dt><dd>постоянных жителей поселения</dd></div>
+<div><dt>6 400</dt><dd>живут в самом Приморске</dd></div>
+<div><dt>≈ 5 800</dt><dd>дачников добавляются летом</dd></div>
+<div><dt>132 км</dt><dd>до Санкт-Петербурга</dd></div>
 </dl>
 </div>
-<figure><img class="pic" src="assets/site/place.jpg" alt="Карта Ленинградской области, Приморское поселение отмечено на берегу Финского залива"><figcaption>Приморское городское поселение на карте Ленинградской области</figcaption></figure>
+<figure><img class="pic" src="assets/site/place.jpg" width="1100" height="690" alt="Приморское городское поселение на карте Ленинградской области"><figcaption>21 населенный пункт, 650 км² суши. Данные Росстата на 01.01.2024.</figcaption></figure>
+</div>
+<div class="origin"><p><strong>2025: концепция.</strong> Транспорт, кампус и марина стали тремя проектами развития.</p><p><strong>2026: проверка на данных.</strong> Модель из 9 156 зданий, дорог и сервисов позволила сравнить эффекты и добавить четвертый проект: детский сад.</p></div>
+</div>
 </section>
 
-<section class="start"><div class="w">
-<h2>С чего начался проект</h2>
-<p>В 2025 году мы изучили город и опросили 23 жителей. Чаще всего они просили развивать социальную инфраструктуру, набережную и дороги. Так появилась концепция из трёх идей.</p>
-<div class="ideas">
-<div style="background:var(--rose)"><h3>Транспорт</h3><img src="assets/site/seal_bus.png" alt=""><p>Связать центр, станцию, кампус и порт шаттлом, велодорожкой и пешими маршрутами.</p></div>
-<div style="background:var(--sand)"><h3>Кампус</h3><img src="assets/site/seal_book.png" alt=""><p>Построить колледж, общежитие и лаборатории, чтобы молодёжь могла учиться рядом с домом.</p></div>
-<div style="background:var(--sky)"><h3>Марина</h3><img src="assets/site/seal_photo.png" alt=""><p>Привлечь гостей причалами, парусной школой, гостиницей и катком.</p></div>
-</div>
-<p>Весной 2026 года мы собрали цифровую модель: 9 156 зданий, дороги, сервисы и функциональные зоны. Осенью проверили на ней каждую идею.</p>
-<div class="links"><a href="presentations/2025_concept_primorsk.pdf">Исходная концепция, PDF, 23 МБ</a><a href="presentations/2026-05-14_digital_model_primorsk.pdf">Цифровая модель, PDF, 11 МБ</a></div>
-</div></section>
+<section class="w" id="solutions">
+<div class="section-head"><h2>Четыре решения образуют один мастер-план</h2><p class="lead">Проекты связаны общей логистикой и очередностью. Для каждого показан измеримый результат и следующий шаг.</p></div>
 
-<section class="w" id="story">
-<h2>Что показали расчёты и что мы изменили</h2>
-<p>Часть идей подтвердилась, часть пришлось уменьшить или отложить. А одного важного проекта в концепции не было совсем.</p>
-
-<article class="find">
-<div><h3>Шаттл до порта запускаем первым</h3>
-<p class="big">90 → 40 мин<small>средний путь из Приморска до порта без машины</small></p>
-<dl class="steps">
-<div><dt>В концепции</dt><dd>Маршрут длиной 10 км.</dd></div>
-<div><dt>Расчёт в BlocksNet и ObjectNat</dt><dd>Сегодня в получасе от порта без машины не живёт никто. С шаттлом там окажется 1 171 житель.</dd></div>
-<div class="new"><dt>Что изменили</dt><dd>Проложили маршрут по реальным улицам: 8,6 км. Запуск в 2027 году, рейсы нужно согласовать со сменами в порту.</dd></div>
-</dl></div>
-<figure><img class="pic" src="assets/site/port.jpg" alt="Карта: зоны получасовой доступности станции и порта с шаттлом" loading="lazy"><figcaption>30 минут пешком и на шаттле: голубая зона до станции, коралловая до порта</figcaption></figure>
+<article class="solution">
+<div class="solution-copy"><h3>Шаттл связывает город с работой в порту</h3><p>Маршрут проходит по реальным улицам от центра через станцию и кампус к порту. Длина составляет 8,6 км.</p><p class="metric">90 → 40 минут<small>средний путь из Приморска до порта без автомобиля</small></p><p>В получасовой зоне порта появляются 1 171 житель. Доля горожан в получасе от станции растет с 78 до 88 %.</p><div class="decision"><strong>Решение: запуск в 2027 году</strong><p>Расписание шаттла синхронизируется с поездами и рабочими сменами порта.</p></div></div>
+<figure><img class="pic" src="assets/site/port.jpg" width="1040" height="780" alt="Карта получасовой доступности станции и порта после запуска шаттла" loading="lazy"><figcaption>Голубая зона ведет к станции, коралловая к порту. Расчет IduEdu, BlocksNet и ObjectNat.</figcaption></figure>
 </article>
 
-<article class="find wide">
-
-<div><h3>Поселению нужен детский сад</h3>
-<p class="big">261 → 106<small>мест спроса, для которых нет сада в 15 минутах с подвозом</small></p></div>
-<dl class="steps">
-<div><dt>В концепции</dt><dd>Детского сада не было.</dd></div>
-<div><dt>Расчёт в BlocksNet и ObjectNat</dt><dd>По нормативу нужно 681 место, а есть 470.</dd></div>
-<div class="new"><dt>Что изменили</dt><dd>Добавили сад на 160 мест в Карасевке. Без подвоза он почти не поможет: пешком за 7 минут обеспеченность растёт только с 29,1 до 30,8 %.</dd></div>
-</dl>
-<figure><div class="pair"><div><span>Сегодня</span><img class="pic" src="assets/site/kids_before.jpg" alt="Карта: сегодня в большинстве кварталов у Приморска мест в детсадах не хватает" loading="lazy"></div><div><span>С новым садом</span><img class="pic" src="assets/site/kids_after.jpg" alt="Карта: с новым садом большинство кварталов у Приморска обеспечены" loading="lazy"></div></div><figcaption>Места в детсадах за 15 минут с подвозом: в красных кварталах обеспечено меньше 20 % спроса, в синих весь спрос</figcaption></figure>
+<article class="solution">
+<div class="solution-copy"><h3>Детский сад и подвоз закрывают основной дефицит</h3><p>Расчет обеспеченности выявил проект, которого не было в исходной концепции. Сад на 160 мест в Карасевке дополняется маршрутом подвоза из удаленных поселков.</p><p class="metric">261 → 106 мест<small>спроса вне 15 минут до детского сада с подвозом</small></p><p>Охват с подвозом растет с 61,7 до 84,5 %. Новый сад дает 160 мест и восемь групп.</p><div class="decision"><strong>Решение: открытие к 2029 году</strong><p>Участок и маршрут подвоза проектируются вместе, чтобы сад был доступен с первого дня.</p></div></div>
+<figure><div class="pair"><div><span>Сегодня</span><img class="pic" src="assets/site/kids_before.jpg" width="1000" height="439" alt="Обеспеченность детскими садами сегодня" loading="lazy"></div><div><span>С новым садом</span><img class="pic" src="assets/site/kids_after.jpg" width="1000" height="439" alt="Обеспеченность детскими садами после строительства" loading="lazy"></div></div><figcaption>Охват за 15 минут с подвозом. Расчет BlocksNet и ObjectNat.</figcaption></figure>
 </article>
 
-<article class="find">
-<div><h3>Колледж делаем меньше</h3>
-<p class="big">135 мест<small>три курса по 45 человек</small></p>
-<dl class="steps">
-<div><dt>В концепции</dt><dd>250–300 студентов в год.</dd></div>
-<div><dt>Расчёт в нашей модели на дорогах OSM</dt><dd>До кампуса ехать не больше часа и ближе, чем до Выборга, 16 709 жителям района. По нормативу им нужно 134 места.</dd></div>
-<div class="new"><dt>Что изменили</dt><dd>Рекомендуем 135 мест на все курсы. До запуска в 2029 году нужно набрать 45 заявок на первый курс.</dd></div>
-</dl></div>
-<figure><img class="pic" src="assets/site/college.jpg" alt="Схема корпусов кампуса на берегу" loading="lazy"><figcaption>Корпуса кампуса из концепции: коралловые в первой очереди, синие во второй</figcaption></figure>
+<article class="solution">
+<div class="solution-copy"><h3>Кампус рассчитан на доступную территорию</h3><p>Колледж ориентирован на жителей района, для которых дорога до Приморска короче пути в Выборг и занимает не больше часа.</p><p class="metric">135 мест<small>на три курса, годовой набор по 45 студентов</small></p><p>Часовая зона охватывает 35 014 жителей. Общежитие на 75 мест поддерживает обучение студентов из удаленных поселков.</p><div class="decision"><strong>Решение: запуск в 2029 году</strong><p>Специальности и размер набора согласуются с работодателями, первый курс набирает 45 заявок.</p></div></div>
+<figure><img class="pic" src="assets/site/college.jpg" width="1040" height="780" alt="Корпуса кампуса по очередям строительства" loading="lazy"><figcaption>Колледж и общежитие в первой очереди, лаборатории и сервисы во второй.</figcaption></figure>
 </article>
 
-<article class="find">
-<div><h3>Марину начинаем без гостиницы</h3>
-<p class="big">177 → 228<small>из 10 000 условных поездок петербуржцев в район придутся на Приморск после первого этапа</small></p>
-<dl class="steps">
-<div><dt>В концепции</dt><dd>Марина с гостиницей и катком, рост до 75 тысяч туристов в год.</dd></div>
-<div><dt>Расчёт в нашей модели туризма</dt><dd>Гостиница и каток перераспределят в пользу Приморска ещё около 24 из 10 000 условных поездок. Рост до 75 тысяч туристов расчёт не подтвердил.</dd></div>
-<div class="new"><dt>Что изменили</dt><dd>Сначала причалы, рынок и прокат для поездок на день. Решение о гостинице примем, когда узнаем, сколько гостей остаётся на ночь.</dd></div>
-</dl></div>
-<figure><img class="pic" src="assets/site/tourism.jpg" alt="Карта Выборгского района: откуда поездки переходят в Приморск" loading="lazy"><figcaption>Линии показывают, какие направления уступят поездки Приморску, если открыть всю марину</figcaption></figure>
+<article class="solution">
+<div class="solution-copy"><h3>Марина начинается с поездок на один день</h3><p>Причалы, рынок, прокат и парусная школа создают законченный маршрут от станции до набережной уже в первой очереди.</p><p class="metric">177 → 228<small>поездок из 10 000 условных поездок петербуржцев после первого этапа</small></p><p>После гостиницы и катка показатель достигает 252. Парусный сезон насчитывает в среднем 90 подходящих дней из 153.</p><div class="decision"><strong>Решение: первый этап в 2028 году</strong><p>Гостиница и лаборатории входят во вторую очередь после измерения ночевок и загрузки первых объектов.</p></div></div>
+<figure><img class="pic" src="assets/site/tourism.jpg" width="1040" height="780" alt="Перераспределение поездок в пользу Приморска по модели туризма" loading="lazy"><figcaption>Модель сравнивает выбор направлений при одинаковом общем числе поездок.</figcaption></figure>
 </article>
-
-<article class="find">
-<div><h3>Бережём вид на залив</h3>
-<p class="big">−6 %<small>видимой с набережной воды после застройки</small></p>
-<dl class="steps">
-<div><dt>В концепции</dt><dd>Расчётов вида и шума не было.</dd></div>
-<div><dt>Расчёт в ObjectNat</dt><dd>С набережной будет видно 21,5 га залива вместо 23,0. Шесть новых зданий попадут в зону шума от 55 дБА.</dd></div>
-<div class="new"><dt>Что изменили</dt><dd>Добавили требования к проекту: просветы между корпусами и номера гостиницы окнами в тихую сторону.</dd></div>
-</dl></div>
-<figure><img class="pic" src="assets/site/view.jpg" alt="Карта: какая часть залива видна с набережной" loading="lazy"><figcaption>Сиреневая вода останется видна, коралловая скроется за застройкой</figcaption></figure>
-</article>
-
-<p class="money">Заодно уточнили площади зданий и пересчитали вложения в Urbanomy: 1,1 млрд ₽ на кампус, марину и детский сад вместо 2,3 млрд ₽ в версии от 04.11.2026. Транспорт в эту сумму не входит.</p>
 </section>
 
-<section class="map"><div class="w two">
-<div>
-<h2>Посмотрите сами на карте</h2>
-<p>Выберите сегодняшний день, 2029 или 2031 год. Карта покажет, что появится и как изменились показатели. Внутри есть таблицы, план мероприятий и риски.</p>
-<div class="acts"><a class="btn" href="reports/master_plan_new.html">Открыть цифровой мастер-план</a></div>
+<section class="invest" id="investment">
+<div class="w">
+<div class="section-head"><h2>В три площадки направляется 1,10 млрд ₽</h2><p class="lead">Оценка Urbanomy уточнила площади и стоимость проектов. Первая очередь требует 475 млн ₽. Транспорт финансируется отдельно.</p></div>
+<div class="invest-grid">
+<div class="invest-item"><h3>Кампус</h3><p class="total">805 млн ₽</p><p>Колледж, общежитие, лаборатории и сервисы. Положительный NPV формируется при полной реализации.</p></div>
+<div class="invest-item"><h3>Марина</h3><p class="total">194 млн ₽</p><p>Причалы, клубный дом и сервисы. Модельный срок окупаемости полного проекта 9,8 года.</p></div>
+<div class="invest-item"><h3>Детский сад</h3><p class="total">101 млн ₽</p><p>Восемь групп на участке 0,62 га. Проект добавлен по результатам расчета обеспеченности.</p></div>
 </div>
+<p class="invest-note">Это предварительная оценка на демонстрационных удельных ценах. Следующий этап: локальная смета, выбор операторов и финансовая модель с участием инвесторов.</p>
+</div>
+</section>
+
+<section class="w plain">
+<div class="section-head"><h2>Территория получает измеримый эффект</h2><p class="lead">Сценарии сравниваются по одним показателям и на одном наборе исходных данных.</p></div>
+<div class="outcomes">
+<div><strong>710 рабочих мест</strong><p>Расчет по площадям кампуса, марины и детского сада. Порт и сезонные функции учитываются отдельно.</p></div>
+<div><strong>109,3 млн ₽ в год</strong><p>Расчетный прирост доходов бюджетов всех уровней в год эксплуатации полного сценария.</p></div>
+<div><strong>30,4 тыс. м²</strong><p>Новых зданий по этажам после двух очередей проекта.</p></div>
+</div>
+</section>
+
+<section class="place" id="roadmap">
+<div class="w">
+<div class="section-head"><h2>Каждый этап запускает следующий</h2><p class="lead">Транспорт создает доступность. Первые сервисы показывают спрос. Более крупные вложения следуют за подтвержденной загрузкой.</p></div>
+<ol class="timeline">
+<li><time datetime="2027">2027</time><div><h3>ТПУ и шаттл</h3><p>Пересадочный узел у станции, маршрут к порту, велодорожка и пешеходные связи.</p></div></li>
+<li><time datetime="2028">2028</time><div><h3>Первая очередь марины</h3><p>Сорок причалов, клубный дом, рынок, прокат и парусная школа.</p></div></li>
+<li><time datetime="2029">2029</time><div><h3>Колледж, общежитие и детский сад</h3><p>Набор 45 студентов, 75 мест в общежитии и 160 мест в детском саду с подвозом.</p></div></li>
+<li><time datetime="2030">2030-2031</time><div><h3>Гостиница, лаборатории и каток</h3><p>Расширение марины и кампуса по фактической загрузке первой очереди.</p></div></li>
+</ol>
+<div class="conditions"><h3>Условия запуска закреплены в плане</h3><p>До строительства оформляются права на участки и согласования у воды. Для шаттла утверждается расписание, для колледжа программы с работодателями, для марины учет визитов и ночевок.</p></div>
+</div>
+</section>
+
+<section class="w" id="environment">
+<div class="section-head"><h2>Новая застройка сохраняет качество набережной</h2><p class="lead">Расчеты среды переведены в конкретные требования к размещению зданий и помещений.</p></div>
+<div class="environment">
+<div><h3>Просветы между корпусами сохраняют вид</h3><p class="metric">23,0 → 21,5 га</p><p>Средняя видимая площадь залива с 22 точек набережной. Конфигурация корпусов учитывает эту потерю и сохраняет видовые коридоры.</p></div>
+<div><h3>Тихие фасады защищают номера</h3><p class="metric">до 72 дБА</p><p>Расчетный шум у отдельных фасадов марины. Номера гостиницы размещаются на защищенной стороне, служебные помещения образуют буфер со стороны дороги.</p></div>
+</div>
+<figure style="margin-top:34px"><img class="pic" src="assets/site/view.jpg" width="1040" height="780" alt="Видимая площадь залива до и после застройки" loading="lazy"><figcaption>ObjectNat показывает, какие участки воды останутся видимыми после строительства.</figcaption></figure>
+</section>
+
+<section class="map" id="model">
+<div class="w two">
+<div><h2>Проверьте решения на интерактивной карте</h2><p>Карта позволяет сравнить текущее состояние, первую очередь и полный сценарий. В ней доступны здания, сервисы, обеспеченность, шум, видимость и варианты застройки.</p><ol class="map-steps"><li>Выберите сценарий: сегодня, 2029 или 2031 год.</li><li>Включите нужный слой или трехмерный режим.</li><li>Откройте таблицу показателей и выгрузите данные.</li></ol><div class="acts"><a class="btn" href="reports/master_plan_new.html">Открыть цифровой мастер-план</a></div></div>
 <a href="reports/master_plan_new.html" tabindex="-1" aria-hidden="true"><img class="pic" src="assets/site/map.jpg" width="1280" height="800" alt="" loading="lazy"></a>
-</div></section>
+</div>
+</section>
 
-<section class="w two">
-<a href="presentations/2026-12-24_final_defense.pdf" tabindex="-1" aria-hidden="true"><img class="pic" src="assets/site/final.jpg" alt="" loading="lazy"></a>
-<div>
-<h2>Итоговая презентация</h2>
-<p>Все расчёты, карты и ограничения для защиты 24 декабря 2026 года.</p>
-<div class="acts"><a class="btn" href="presentations/2026-12-24_final_defense.pdf">Открыть презентацию, PDF, 4 МБ</a></div>
+<section class="w" id="faq">
+<div class="section-head"><h2>Коротко о главном</h2><p class="lead">Ответы на вопросы, которые возникают перед знакомством с расчетами.</p></div>
+<div class="faq">
+<details><summary>Что такое цифровой мастер-план?</summary><p>Это связанный набор пространственных решений, сроков и показателей. Он показывает, что строить, в какой очереди и какой эффект получит территория. Интерактивная карта позволяет проверить каждый сценарий.</p></details>
+<details><summary>Почему шаттл запускается первым?</summary><p>Он дает наибольший измеримый эффект уже в первой очереди: путь до порта сокращается на 50 минут, а получасовой охват порта вырастает с нуля до 1 171 жителя.</p></details>
+<details><summary>Почему детский сад добавлен к исходной концепции?</summary><p>Расчет показал 470 существующих мест при нормативном спросе 681. Сад на 160 мест и подвоз сокращают спрос вне 15 минут со 261 до 106 мест.</p></details>
+<details><summary>Когда строить гостиницу?</summary><p>Во второй очереди, после учета ночевок и загрузки первого этапа марины. Проектная вместимость корпуса составляет 13-19 номеров в зависимости от доли досуговых помещений.</p></details>
+<details><summary>Что входит в оценку 1,10 млрд ₽?</summary><p>Кампус, марина и детский сад. Транспорт в сумму не входит. Оценка используется для сравнения сценариев и заменяется локальной сметой на следующем этапе.</p></details>
+<details><summary>Как проверить расчеты?</summary><p>Откройте итоговую презентацию, интерактивную карту или репозиторий GitHub. В карте доступны параметры моделей колледжа и туризма, а также выгрузка CSV.</p></details>
+</div>
+</section>
+
+<section class="place" id="resources">
+<div class="w">
+<div class="section-head"><h2>Материалы проекта открыты</h2><p class="lead">От первой концепции до итоговой защиты сохранены документы, карты и расчетный код.</p></div>
+<div class="resources">
+<div class="resource"><a href="presentations/2026-12-24_final_defense.pdf">Итоговая презентация</a><span>PDF, 8,8 МБ</span></div>
+<div class="resource"><a href="presentations/2026-12-24_defense_script.docx">Текст защиты по слайдам</a><span>Word</span></div>
+<div class="resource"><a href="reports/master_plan_new.html">Интерактивная карта и модели</a><span>2D и 3D</span></div>
+<div class="resource"><a href="presentations/2025_concept_primorsk.pdf">Исходная концепция</a><span>PDF, 23 МБ</span></div>
+<div class="resource"><a href="presentations/2026-05-14_digital_model_primorsk.pdf">Цифровая модель</a><span>PDF, 11 МБ</span></div>
+<div class="resource"><a href="https://github.com/mfthesun/primorsk">Код и данные на GitHub</a><span>Репозиторий</span></div>
+<div class="resource"><a href="https://github.com/mfthesun/primorsk/tree/main/notebooks">Расчетные тетради</a><span>Jupyter</span></div>
+</div>
+<div class="final-note"><p>Команда: Денис Яковлев, Владислав Ренгач, Арина Комарова, Мария Непомнящая, Александра Яцуба, Наталия Саркисова и Виктор Цыганов. Ответственные за инструменты указаны в итоговой презентации.</p></div>
 </div>
 </section>
 </main>
-<footer><div class="w">
-<p>Денис Яковлев, Владислав Ренгач, Арина Комарова, Мария Непомнящая, Александра Яцуба, Наталия Саркисова, Виктор Цыганов</p>
-<p>ИДУ ИТМО, «Анализ данных и моделирование в урбанистике», 2026. <a href="https://github.com/mfthesun/primorsk/tree/main/notebooks">Расчётные тетради</a> и <a href="https://github.com/mfthesun/primorsk">репозиторий</a> на GitHub.</p>
-<p>Картографические данные: © участники OpenStreetMap, генеральный план.</p>
-</div></footer>
+<footer><div class="w"><p>ИДУ ИТМО, «Анализ данных и моделирование в урбанистике», 2026.</p><p>Данные: Росстат, генеральный план, © участники OpenStreetMap. Финансовые показатели получены на демонстрационных параметрах Urbanomy и служат для сравнения сценариев.</p></div></footer>
 </body>
 </html>
