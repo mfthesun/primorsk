@@ -21,7 +21,8 @@ def payload_metrics(html):
 
 def test_embedded_metrics_match_current_csv():
     html = (ROOT / 'reports' / 'master_plan_new.html').read_text(encoding='utf-8')
-    expected = list(csv.DictReader((ROOT / 'reports' / 'metrics_scenarios.csv').open(encoding='utf-8-sig')))
+    with (ROOT / 'reports' / 'metrics_scenarios.csv').open(encoding='utf-8-sig', newline='') as stream:
+        expected = list(csv.DictReader(stream))
     actual = payload_metrics(html)
     assert len(actual) == len(expected)
     for got, want in zip(actual, expected):
@@ -46,3 +47,39 @@ def test_sync_master_plan_metrics_is_repeatable(tmp_path):
     assert updated['metrics'][0]['today'] == 34.4
     assert updated['other'] == {'keep': 1}
     assert sync_master_plan_metrics(csv_path, html_path) is False
+
+
+def test_missing_payload_warns_without_stopping_metrics(tmp_path):
+    from metrics import sync_master_plan_metrics
+
+    html_path = tmp_path / 'map.html'
+    original = '<html><body>Нет встроенного блока</body></html>'
+    html_path.write_text(original, encoding='utf-8')
+    csv_path = tmp_path / 'metrics.csv'
+    csv_path.write_text('indicator,today\nЖилая площадь,34.4\n', encoding='utf-8-sig')
+
+    with pytest.warns(RuntimeWarning, match='нет блока payload'):
+        assert sync_master_plan_metrics(csv_path, html_path) is False
+    assert html_path.read_text(encoding='utf-8') == original
+
+
+def test_failed_write_preserves_existing_map(tmp_path, monkeypatch):
+    from metrics import sync_master_plan_metrics
+
+    packed = base64.b64encode(gzip.compress(b'{"metrics": []}', mtime=0)).decode()
+    html_path = tmp_path / 'map.html'
+    original = f'<script id="payload" type="application/octet-stream">{packed}</script>'
+    html_path.write_text(original, encoding='utf-8')
+    csv_path = tmp_path / 'metrics.csv'
+    csv_path.write_text('indicator,today\nЖилая площадь,34.4\n', encoding='utf-8-sig')
+    write_text = Path.write_text
+
+    def fail_temp_write(self, *args, **kwargs):
+        if self.name.endswith('.tmp'):
+            raise OSError('disk full')
+        return write_text(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, 'write_text', fail_temp_write)
+    with pytest.raises(OSError, match='disk full'):
+        sync_master_plan_metrics(csv_path, html_path)
+    assert html_path.read_text(encoding='utf-8') == original
