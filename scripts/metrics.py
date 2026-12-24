@@ -17,6 +17,7 @@ import csv
 import gzip
 import json
 import re
+import tempfile
 import warnings
 from pathlib import Path
 
@@ -321,15 +322,16 @@ def sync_master_plan_metrics(csv_path: Path = REP / "metrics_scenarios.csv",
     html = html_path.read_text(encoding="utf-8")
     match = re.search(r'(<script id="payload" type="application/octet-stream">)(.*?)(</script>)', html, re.S)
     if not match:
-        warnings.warn(f"В {html_path} нет блока payload; показатели карты не обновлены", RuntimeWarning)
-        return False
+        raise ValueError(f"В {html_path} нет блока payload; показатели карты не обновлены")
     payload = json.loads(gzip.decompress(base64.b64decode(match.group(2).strip())))
     payload["metrics"] = rows
     packed = base64.b64encode(gzip.compress(json.dumps(payload, ensure_ascii=False).encode(), mtime=0)).decode()
     updated = html[:match.start(2)] + "\n" + packed + "\n" + html[match.end(2):]
     if updated == html:
         return False
-    temp_path = html_path.with_suffix(html_path.suffix + ".tmp")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=html_path.parent,
+                                     prefix=html_path.name + ".", suffix=".tmp", delete=False) as stream:
+        temp_path = Path(stream.name)
     temp_path.write_text(updated, encoding="utf-8")
     temp_path.replace(html_path)
     return True
@@ -362,7 +364,10 @@ def main() -> None:
     lines += [f"| {a} | {b} | {c} |" for a, b, c in NOT_COUNTED]
     lines.append("")
     (REP / "metrics_scenarios.md").write_text("\n".join(lines), encoding="utf-8")
-    sync_master_plan_metrics()
+    try:
+        sync_master_plan_metrics()
+    except ValueError as exc:
+        warnings.warn(str(exc), RuntimeWarning)
     print("\n".join(lines))
     chart(df)
 

@@ -4,6 +4,8 @@ import gzip
 import json
 import re
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -49,7 +51,7 @@ def test_sync_master_plan_metrics_is_repeatable(tmp_path):
     assert sync_master_plan_metrics(csv_path, html_path) is False
 
 
-def test_missing_payload_warns_without_stopping_metrics(tmp_path):
+def test_missing_payload_is_an_error_for_caller(tmp_path):
     from metrics import sync_master_plan_metrics
 
     html_path = tmp_path / 'map.html'
@@ -58,9 +60,30 @@ def test_missing_payload_warns_without_stopping_metrics(tmp_path):
     csv_path = tmp_path / 'metrics.csv'
     csv_path.write_text('indicator,today\nЖилая площадь,34.4\n', encoding='utf-8-sig')
 
-    with pytest.warns(RuntimeWarning, match='нет блока payload'):
-        assert sync_master_plan_metrics(csv_path, html_path) is False
+    with pytest.raises(ValueError, match='нет блока payload'):
+        sync_master_plan_metrics(csv_path, html_path)
     assert html_path.read_text(encoding='utf-8') == original
+
+
+def test_main_warns_and_draws_chart_when_payload_is_missing(tmp_path, monkeypatch):
+    import metrics
+
+    monkeypatch.setattr(metrics, 'REP', tmp_path)
+    monkeypatch.setattr(metrics, 'rows', lambda: [{
+        'group': 'group', 'indicator': 'indicator', 'unit': 'unit',
+        'today': 1, 's1': 2, 's2': 3, 'tool': 'tool', 'goal': 'goal',
+        'fmt': '{:.0f}', 'src': 'source',
+    }])
+    monkeypatch.setattr(metrics, 'ser_section', lambda rows: [])
+    monkeypatch.setattr(metrics, 'sync_master_plan_metrics', lambda: (_ for _ in ()).throw(ValueError('нет блока payload')))
+    calls = []
+    monkeypatch.setattr(metrics, 'chart', lambda df: calls.append(df))
+
+    with pytest.warns(RuntimeWarning, match='нет блока payload'):
+        metrics.main()
+    assert len(calls) == 1
+    assert (tmp_path / 'metrics_scenarios.csv').exists()
+    assert (tmp_path / 'metrics_scenarios.md').exists()
 
 
 def test_failed_write_preserves_existing_map(tmp_path, monkeypatch):
@@ -83,3 +106,24 @@ def test_failed_write_preserves_existing_map(tmp_path, monkeypatch):
     with pytest.raises(OSError, match='disk full'):
         sync_master_plan_metrics(csv_path, html_path)
     assert html_path.read_text(encoding='utf-8') == original
+
+
+def test_concurrent_syncs_use_independent_temp_files(tmp_path, monkeypatch):
+    from metrics import sync_master_plan_metrics
+
+    packed = base64.b64encode(gzip.compress(b'{"metrics": []}', mtime=0)).decode()
+    html_path = tmp_path / 'map.html'
+    html_path.write_text(f'<script id="payload" type="application/octet-stream">{packed}</script>', encoding='utf-8')
+    csv_path = tmp_path / 'metrics.csv'
+    csv_path.write_text('indicator,today\nЖилая площадь,34.4\n', encoding='utf-8-sig')
+    barrier = threading.Barrier(2)
+    replace = Path.replace
+
+    def synchronized_replace(self, target):
+        barrier.wait(timeout=5)
+        return replace(self, target)
+
+    monkeypatch.setattr(Path, 'replace', synchronized_replace)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda _: sync_master_plan_metrics(csv_path, html_path), range(2)))
+    assert results == [True, True]
