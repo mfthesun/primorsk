@@ -329,11 +329,17 @@ def sync_master_plan_metrics(csv_path: Path = REP / "metrics_scenarios.csv",
     updated = html[:match.start(2)] + "\n" + packed + "\n" + html[match.end(2):]
     if updated == html:
         return False
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=html_path.parent,
-                                     prefix=html_path.name + ".", suffix=".tmp", delete=False) as stream:
-        temp_path = Path(stream.name)
-    temp_path.write_text(updated, encoding="utf-8")
-    temp_path.replace(html_path)
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=html_path.parent,
+                                         prefix=html_path.name + ".", suffix=".tmp", delete=False) as stream:
+            temp_path = Path(stream.name)
+            stream.write(updated)
+        temp_path.chmod(html_path.stat().st_mode & 0o777)
+        temp_path.replace(html_path)
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
     return True
 
 

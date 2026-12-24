@@ -43,12 +43,14 @@ def test_sync_master_plan_metrics_is_repeatable(tmp_path):
     html_path.write_text(PAYLOAD.sub(lambda m: m.group(1) + base64.b64encode(old).decode() + m.group(3), '<script id="payload" type="application/octet-stream"></script>'))
     csv_path = tmp_path / 'metrics.csv'
     csv_path.write_text('indicator,today\nЖилая площадь,34.4\n', encoding='utf-8-sig')
+    html_path.chmod(0o664)
 
     assert sync_master_plan_metrics(csv_path, html_path) is True
     updated = json.loads(gzip.decompress(base64.b64decode(PAYLOAD.search(html_path.read_text()).group(2))))
     assert updated['metrics'][0]['today'] == 34.4
     assert updated['other'] == {'keep': 1}
     assert sync_master_plan_metrics(csv_path, html_path) is False
+    assert html_path.stat().st_mode & 0o777 == 0o664
 
 
 def test_missing_payload_is_an_error_for_caller(tmp_path):
@@ -95,17 +97,25 @@ def test_failed_write_preserves_existing_map(tmp_path, monkeypatch):
     html_path.write_text(original, encoding='utf-8')
     csv_path = tmp_path / 'metrics.csv'
     csv_path.write_text('indicator,today\nЖилая площадь,34.4\n', encoding='utf-8-sig')
-    write_text = Path.write_text
+    import metrics
 
-    def fail_temp_write(self, *args, **kwargs):
-        if self.name.endswith('.tmp'):
+    class FailingStream:
+        name = str(tmp_path / 'broken.tmp')
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def write(self, data):
             raise OSError('disk full')
-        return write_text(self, *args, **kwargs)
 
-    monkeypatch.setattr(Path, 'write_text', fail_temp_write)
+    monkeypatch.setattr(metrics.tempfile, 'NamedTemporaryFile', lambda **kwargs: FailingStream())
     with pytest.raises(OSError, match='disk full'):
         sync_master_plan_metrics(csv_path, html_path)
     assert html_path.read_text(encoding='utf-8') == original
+    assert not list(tmp_path.glob('*.tmp'))
 
 
 def test_concurrent_syncs_use_independent_temp_files(tmp_path, monkeypatch):
